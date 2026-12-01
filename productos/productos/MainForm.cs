@@ -18,6 +18,8 @@ namespace productos
 	/// </summary>
 	public partial class MainForm : Form
 	{
+		public static string Usuario;
+		public static string Contraseña;
 		public MainForm()
 		{
 			//
@@ -28,6 +30,37 @@ namespace productos
 			//
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
+		}
+		
+		void SalirToolStripMenuItemClick(object sender, EventArgs e)
+		{
+			Application.Exit();
+		}
+		
+		void ReiniciarToolStripMenuItemClick(object sender, EventArgs e)
+		{
+			textBox1.Text="";
+			textBox2.Text="";
+			textBox1.Focus();
+		}
+		
+		void BtnIniciarClick(object sender, EventArgs e)
+		{
+			Usuario="Popeye";
+			Contraseña="321";
+			string U, C;
+			U=textBox1.Text;
+			C=textBox2.Text;
+			if(U==Usuario && C==Contraseña)
+			{
+				Form1 z=new Form1();
+				z.Show();
+				this.Hide();
+			}
+			else
+			{
+				MessageBox.Show("Contraseña o Usuario !Incorrectas¡", "Error al logearse");
+			}
 		}
 	}
 }
