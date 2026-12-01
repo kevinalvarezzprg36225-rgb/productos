@@ -33,5 +33,19 @@ namespace productos
 		{
 			dataGridView1.Rows.Add(clave, nombre, precio, stock);
 		}
+		
+		void BtnEditarClick(object sender, EventArgs e)
+		{
+			Form1 FF = new Form1();
+			FF.Show();
+			this.Hide();
+		}
+		
+		void BtnAgregarClick(object sender, EventArgs e)
+		{
+			Form1 RR = new Form1();
+			RR.Show();
+			this.Hide();
+		}
 	}
 }
