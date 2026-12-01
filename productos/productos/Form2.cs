@@ -1,0 +1,32 @@
+﻿/*
+ * Creado por SharpDevelop.
+ * Usuario: zavala
+ * Fecha: 01/12/2026
+ * Hora: 07:20 a. m.
+ * 
+ * Para cambiar esta plantilla use Herramientas | Opciones | Codificación | Editar Encabezados Estándar
+ */
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace productos
+{
+	/// <summary>
+	/// Description of Form2.
+	/// </summary>
+	public partial class Form2 : Form
+	{
+		public Form2()
+		{
+			//
+			// The InitializeComponent() call is required for Windows Forms designer support.
+			//
+			InitializeComponent();
+			
+			//
+			// TODO: Add constructor code after the InitializeComponent() call.
+			//
+		}
+	}
+}
