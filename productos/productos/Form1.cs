@@ -28,5 +28,20 @@ namespace productos
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
 		}
+		
+		void BtnAgregarClick(object sender, EventArgs e)
+		{
+			Form2 Tabla = new Form2();
+			Tabla.AgregarFila(
+				txtClave.Text,
+				txtNombre.Text,
+				txtPrecio.Text,
+				txtStock.Text
+			);
+			
+			
+			Tabla.Show();
+			this.Hide();
+		}
 	}
 }
