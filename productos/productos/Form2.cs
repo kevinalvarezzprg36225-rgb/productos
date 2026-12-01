@@ -28,5 +28,10 @@ namespace productos
 			// TODO: Add constructor code after the InitializeComponent() call.
 			//
 		}
+		
+		public void AgregarFila(string clave, string nombre, string precio, string stock)
+		{
+			dataGridView1.Rows.Add(clave, nombre, precio, stock);
+		}
 	}
 }
