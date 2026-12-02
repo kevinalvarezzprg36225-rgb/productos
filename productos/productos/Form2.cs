@@ -29,9 +29,9 @@ namespace productos
 			//
 		}
 		
-		public void AgregarFila(string clave, string nombre, string precio, string stock)
+		public void AgregarFila(string producto, string codigo, string precio, string stock, string marca)
 		{
-			dataGridView1.Rows.Add(clave, nombre, precio, stock);
+    		dataGridView1.Rows.Add(producto, codigo, precio, stock, marca);
 		}
 		
 		void BtnEditarClick(object sender, EventArgs e)
@@ -43,9 +43,32 @@ namespace productos
 		
 		void BtnAgregarClick(object sender, EventArgs e)
 		{
-			Form1 RR = new Form1();
-			RR.Show();
-			this.Hide();
+   	 		Form1 RR = new Form1(this);
+    		RR.Show();
+    		this.Hide();
+		
 		}
+		
+		void BtnEliminarClick(object sender, EventArgs e)
+		{
+    		if (dataGridView1.CurrentRow != null && !dataGridView1.CurrentRow.IsNewRow)
+    		{
+        		DialogResult respuesta = MessageBox.Show(
+            	"¿Quieres borrar esto?", 
+            	"Confirmar eliminación", 
+            	MessageBoxButtons.YesNoCancel, 
+            	MessageBoxIcon.Warning
+        	);
+        	if (respuesta == DialogResult.Yes)
+        	{
+            	dataGridView1.Rows.Remove(dataGridView1.CurrentRow);
+        	}
+    		}
+   	 		else
+    		{
+        		MessageBox.Show("Por favor, selecciona una fila válida para eliminar.", "Aviso");
+    		}
+		}
+		
 	}
 }
