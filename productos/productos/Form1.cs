@@ -16,32 +16,47 @@ namespace productos
 	/// Description of Form1.
 	/// </summary>
 	public partial class Form1 : Form
-	{
-		public Form1()
-		{
-			//
-			// The InitializeComponent() call is required for Windows Forms designer support.
-			//
-			InitializeComponent();
-			
-			//
-			// TODO: Add constructor code after the InitializeComponent() call.
-			//
-		}
+{
+    Form2 Tabla;
+
+    public Form1()
+    {
+        InitializeComponent();
+        Tabla = new Form2();
+    }
+
+    public Form1(Form2 tablaExistente)
+    {
+        InitializeComponent();
+        Tabla = tablaExistente;
+    }
+
+    void BtnAgregarClick(object sender, EventArgs e)
+    {
+        Tabla.AgregarFila(
+    		txtNombre.Text,   // 1. Va a Producto
+    		txtClave.Text,    // 2. Va a Codigo
+    		txtPrecio.Text,   // 3. Va a Precio
+    		txtStock.Text,    // 4. Va a Stock/Cantidad
+    		""
+		);
+        txtClave.Clear();
+        txtNombre.Clear();
+        txtPrecio.Clear();
+        txtStock.Clear();
+		//Mostrar mi tabla
+        Tabla.Show();
+        this.Hide();
+        
+ 
+        }
 		
-		void BtnAgregarClick(object sender, EventArgs e)
+		void BtnLimpiarClick(object sender, EventArgs e)
 		{
-			Form2 Tabla = new Form2();
-			Tabla.AgregarFila(
-				txtClave.Text,
-				txtNombre.Text,
-				txtPrecio.Text,
-				txtStock.Text
-			);
-			
-			
-			Tabla.Show();
-			this.Hide();
+			txtClave.Clear();
+        	txtNombre.Clear();
+        	txtPrecio.Clear();
+        	txtStock.Clear();
 		}
-	}
+    }
 }
